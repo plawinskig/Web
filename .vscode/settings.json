@@ -1,0 +1,9 @@
+{
+  "VsCodeTaskButtons.tasks": [
+    {
+      "label": "$(play) Lab9",
+      "task": "lab9: run",
+      "tooltip": "Uruchom lab9-products (spring-boot:run, JDK 27)"
+    }
+  ]
+}
