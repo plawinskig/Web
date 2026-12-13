@@ -12,6 +12,18 @@
         }
       },
       "problemMatcher": []
+    },
+    {
+      "label": "lab10: run",
+      "type": "shell",
+      "command": "./mvnw spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/lab10-products",
+        "env": {
+          "JAVA_HOME": "${userHome}/.jdks/jdk-27.0.1.1+4"
+        }
+      },
+      "problemMatcher": []
     }
   ]
 }

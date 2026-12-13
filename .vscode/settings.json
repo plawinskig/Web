@@ -4,6 +4,11 @@
       "label": "$(play) Lab9",
       "task": "lab9: run",
       "tooltip": "Uruchom lab9-products (spring-boot:run, JDK 27)"
+    },
+    {
+      "label": "$(play) Lab10",
+      "task": "lab10: run",
+      "tooltip": "Uruchom lab10-products (spring-boot:run, JDK 27)"
     }
   ]
 }
