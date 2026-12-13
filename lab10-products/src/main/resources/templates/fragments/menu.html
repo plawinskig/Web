@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Menu</title>
+</head>
+<body>
+<nav th:fragment="menu" class="navbar navbar-expand bg-body-tertiary mb-4">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/products}">Produkty</a>
+    <div class="navbar-nav">
+      <a class="nav-link" th:href="@{/products}">Tabela produktów</a>
+      <a class="nav-link" th:href="@{/products/add}">Dodaj produkt</a>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

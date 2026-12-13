@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <meta charset="utf-8">
+  <title>Szczegóły produktu</title>
+</head>
+<body>
+<main>
+  <h1>Szczegóły produktu</h1>
+  <table class="table table-bordered" th:object="${product}">
+    <tbody>
+    <tr>
+      <th>Id</th>
+      <td th:text="*{id}"></td>
+    </tr>
+    <tr>
+      <th>Nazwa produktu</th>
+      <td th:text="*{name}"></td>
+    </tr>
+    <tr>
+      <th>Waga [kg]</th>
+      <td th:text="*{#numbers.formatDecimal(weight, 1, 2, 'COMMA')}"></td>
+    </tr>
+    <tr>
+      <th>Cena [pln]</th>
+      <td th:text="*{#numbers.formatDecimal(price, 1, 2, 'COMMA')}"></td>
+    </tr>
+    <tr>
+      <th>Indeks</th>
+      <td th:text="*{index}"></td>
+    </tr>
+    <tr>
+      <th>Kategoria</th>
+      <td th:text="*{category}"></td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
