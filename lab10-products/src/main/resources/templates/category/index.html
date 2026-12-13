@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <meta charset="utf-8">
+  <title>Tabela kategorii</title>
+</head>
+<body>
+<main>
+  <h1>
+    Tabela kategorii
+    <a class="btn btn-primary" th:href="@{/categories/add}">Dodaj kategorię</a>
+  </h1>
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>Nazwa kategorii</th>
+      <th>Kod</th>
+      <th>Akcja</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="category : ${categories}">
+      <td th:text="${category.id}"></td>
+      <td th:text="${category.name}"></td>
+      <td th:text="${category.code}"></td>
+      <td>
+        <a class="btn btn-sm btn-secondary" th:href="@{/categories/{id}/edit(id=${category.id})}">Edycja</a>
+        <form class="d-inline" method="post" th:action="@{/categories/{id}/delete(id=${category.id})}">
+          <button class="btn btn-sm btn-danger" type="submit">Usuwanie</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

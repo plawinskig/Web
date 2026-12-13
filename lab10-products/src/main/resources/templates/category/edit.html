@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <meta charset="utf-8">
+  <title>Edycja kategorii</title>
+</head>
+<body>
+<main>
+  <h1>Edycja kategorii</h1>
+  <form method="post" th:action="@{/categories/{id}/edit(id=${category.id})}" th:object="${category}">
+    <p>Id: <span th:text="*{id}"></span></p>
+    <p><label>Nazwa: <input type="text" th:field="*{name}" required></label></p>
+    <p><label>Kod: <input type="text" th:field="*{code}" required></label></p>
+    <button class="btn btn-primary" type="submit">Zapisz</button>
+  </form>
+</main>
+</body>
+</html>

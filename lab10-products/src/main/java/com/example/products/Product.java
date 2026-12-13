@@ -1,18 +1,28 @@
 package com.example.products;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Product {
-	private long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 	private String name;
 	private double weight;
 	private double price;
 	private int index;
-	private String category;
+
+	@ManyToOne(optional = false)
+	private Category category;
 
 	public Product() {
 	}
 
-	public Product(long id, String name, double weight, double price, int index, String category) {
-		this.id = id;
+	public Product(String name, double weight, double price, int index, Category category) {
 		this.name = name;
 		this.weight = weight;
 		this.price = price;
@@ -20,11 +30,11 @@ public class Product {
 		this.category = category;
 	}
 
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -60,11 +70,11 @@ public class Product {
 		this.index = index;
 	}
 
-	public String getCategory() {
+	public Category getCategory() {
 		return category;
 	}
 
-	public void setCategory(String category) {
+	public void setCategory(Category category) {
 		this.category = category;
 	}
 }

@@ -14,7 +14,13 @@
     <p><label>Waga [kg]: <input type="number" min="0" step="0.01" th:field="*{weight}" required></label></p>
     <p><label>Cena [pln]: <input type="number" min="0" step="0.01" th:field="*{price}" required></label></p>
     <p><label>Indeks: <input type="number" step="1" th:field="*{index}" required></label></p>
-    <p><label>Kategoria: <input type="text" th:field="*{category}" required></label></p>
+    <p><label>Kategoria:
+      <select name="categoryId" required>
+        <option value="">-- wybierz --</option>
+        <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"
+                th:selected="${category.id == product.category?.id}"></option>
+      </select>
+    </label></p>
     <button class="btn btn-primary" type="submit">Zapisz</button>
   </form>
 </main>

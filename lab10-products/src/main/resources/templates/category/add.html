@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <meta charset="utf-8">
+  <title>Dodaj kategorię</title>
+</head>
+<body>
+<main>
+  <h1>Dodaj kategorię</h1>
+  <form method="post" th:action="@{/categories/add}" th:object="${category}">
+    <p><label>Nazwa: <input type="text" th:field="*{name}" required></label></p>
+    <p><label>Kod: <input type="text" th:field="*{code}" required></label></p>
+    <button class="btn btn-primary" type="submit">Dodaj</button>
+  </form>
+</main>
+</body>
+</html>
